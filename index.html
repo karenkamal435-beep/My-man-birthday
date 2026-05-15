@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Kero Birthday 💗</title>
+<style>
+body{
+margin:0;
+font-family:'Arial';
+background:linear-gradient(135deg,#fff0f5,#ffe6f0);
+color:#5a2a3a;
+overflow-x:hidden;
+}
+
+/* pages */
+.page{
+display:none;
+min-height:100vh;
+padding:40px 20px;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.active{
+display:flex;
+animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+from{opacity:0; transform:translateY(15px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* main card */
+.card{
+background:linear-gradient(135deg,#ffb6c1,#ffe4ec);
+padding:30px;
+border-radius:25px;
+font-size:18px;
+font-weight:bold;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+max-width:90%;
+}
+
+/* buttons */
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:#ff4d88;
+color:white;
+font-size:15px;
+cursor:pointer;
+margin-top:15px;
+box-shadow:0 5px 15px rgba(255,77,136,0.3);
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* quiz */
+.quiz-box{
+background:white;
+padding:18px;
+border-radius:18px;
+margin:15px auto;
+width:90%;
+max-width:400px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* gallery grid (important!) */
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:12px;
+margin-top:20px;
+}
+
+.gallery img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:15px;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 5px 12px rgba(0,0,0,0.1);
+}
+
+.gallery img:hover{
+transform:scale(1.04);
+}
+
+/* popup caption */
+.modal{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.6);
+display:none;
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:white;
+padding:20px;
+border-radius:15px;
+max-width:80%;
+text-align:center;
+animation:pop 0.25s ease;
+}
+
+@keyframes pop{
+from{transform:scale(0.8);}
+to{transform:scale(1);}
+}
+
+h2{
+color:#d94b7a;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+
+<div class="card">
+Today is my love Kero's birthday 👀💗💗
+</div>
+
+<button onclick="goQuiz()">ابدأ الكويز ➜</button>
+
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+
+<h2>Quick Quiz for Kero!</h2>
+<p>جاوب صح عشان تعدي 🤨</p>
+
+<div class="quiz-box">
+<p>بتحب مين اكتر؟</p>
+<button onclick="ans1='wrong'">مكرونه بالبشاميل</button>
+<button onclick="ans1='wrong'">ميسي</button>
+<button onclick="ans1='right'">انا♡</button>
+</div>
+
+<div class="quiz-box">
+<p>ايه اكتر حاجه تبسطك؟</p>
+<button onclick="ans2='wrong'">وانت بتكلمني</button>
+<button onclick="ans2='wrong'">وانت معايا</button>
+<button onclick="ans2='wrong'">وجود كارين</button>
+<button onclick="ans2='right'">جميع ما سبق</button>
+</div>
+
+<div class="quiz-box">
+<p>لو كسرتلك حاجه بتحبها هتعمل ايه؟</p>
+<button onclick="ans3='wrong'">هتزعق</button>
+<button onclick="ans3='right'">فداكي</button>
+<button onclick="ans3='wrong'">كل حاجة بتبوظيها</button>
+</div>
+
+<button onclick="checkQuiz()">جاوبت يا حبيبتي ➜</button>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+
+<h2>✦ a celebration ✦</h2>
+<p>Let's Celebrate kero? 🫂</p>
+
+<button onclick="celebrate()">celebrate🎊</button>
+
+<hr>
+
+<h2>Memories💗</h2>
+<p>Our beautiful moment 🌚💗</p>
+
+<div class="gallery">
+
+<img src="photo1.jpg" onclick="showCap('c1')">
+<div class="caption" id="c1">
+9/1/2026👀💗<br>
+بحب الصوره دي عشان اول صوره لينا وشكلنا عسول فيها اويي✋🏻
+</div>
+
+<img src="photo2.jpg" onclick="showCap('c2')">
+<div class="caption" id="c2">
+16/1/2026👀💗<br>
+تاني صوره لينا والماتشينج الفظيع اللي كان صدفه طبعا✋🏻😂<br>
+محدش يعرف😂.. احلي ماتشنج اعمله ف حياتي✋🏻
+</div>
+
+<img src="photo3.jpg" onclick="showCap('c3')">
+<div class="caption" id="c3">
+6/2/2026👀💗<br>
+اكتر يوم مميز ف حياتي 🥺✋🏻<br>
+فكراه بكل حاجه بكل تفاصيله.. وعوزاه يتكرر تاني من حلاوته✋🏻<br>
+اليوم اللي كنا بنستهبل قبلها ويومها عرفنا اننا بنحب بعض يعني عادي الموضوع بسيط😂💗<br>
+بحبك جدا تانيي👀
+</div>
+
+<img src="photo4.jpg" onclick="showCap('c4')">
+<div class="caption" id="c4">
+21/2/2026👀💗<br>
+الصور بتاعت اليوم ده بحبها عشان بحسنا تافهين فيها😂<br>
+وبحب اليوم ده عشان معاك.. اي وقت معاك انا بحبه وبحب صاحب الوقت ده👀
+</div>
+
+<img src="photo5.jpg" onclick="showCap('c5')">
+<div class="caption" id="c5">
+12/4/2026👀💗<br>
+يوم عيد الصيف.. تاني عيد سوا👀<br>
+واول عيد واحنا معترفين👀💗<br>
+وعقبال كل عيد وانت ف حياتي يكتكوتي🌚💗💗<br>
+بحبك جدا جداا💗
+</div>
+
+<hr>
+
+<p>
+اول عيد ميلاد ليك واحنا سوا ومش اخر عيد ميلاد ان شاء الله✋🏻💗<br>
+حقيقي اكتر حد فارق معايا وفارق في حياتي وجودك 💗<br>
+اكتر حد بحبه وبحب اتكلم معاه دايما 🫂💗<br>
+ويمكن انا بخاف بس وانت موجود مبخفش 🫂💗<br>
+ربنا يخليك ليا 💗<br>
+بحبك ❤
+</p>
+
+<h2>✦ a message ✦</h2>
+<p>Watch This 🎬</p>
+
+<video width="300" controls>
+<source src="video.mp4" type="video/mp4">
+</video>
+
+<p>بحبك جدا وهفضل احبك دايما.. وفخوره بيك 🫂💗</p>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<div class="modal-content" id="modalText"></div>
+</div>
+
+<script>
+
+let ans1, ans2, ans3;
+
+/* NAV */
+function goQuiz(){
+document.getElementById("p1").classList.remove("active");
+document.getElementById("p2").classList.add("active");
+}
+
+/* QUIZ */
+function checkQuiz(){
+
+if(ans1==="right" && ans2==="right" && ans3==="right"){
+alert("🌚✋🏻 كنت عارفه انك هتجاوب صح");
+document.getElementById("p2").classList.remove("active");
+document.getElementById("p3").classList.add("active");
+}else{
+alert("😡 جاوب كل الاسئلة صح الاول");
+}
+}
+
+/* CELEBRATE */
+function celebrate(){
+alert("🎊🎉🎊");
+}
+
+/* CAPTION */
+function showCap(id){
+document.getElementById("modalText").innerHTML=document.getElementById(id).innerHTML;
+document.getElementById("modal").style.display="flex";
+}
+
+document.getElementById("modal").onclick=function(){
+this.style.display="none";
+}
+
+</script>
+
+</body>
+  </html>
